@@ -28,6 +28,7 @@ function s.initial_effect(c)
 	c:RegisterEffect(e2)
 end
 s.listed_names={CARD_ASSAULT_MODE}
+s.listed_series={SET_ASSAULT_MODE}
 s.assault_mode_all=id
 function s.spfilter(c,e,tp,zone)
 	return c:ListsCode(CARD_ASSAULT_MODE) and c:IsMonster() 
