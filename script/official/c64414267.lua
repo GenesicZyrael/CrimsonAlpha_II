@@ -22,7 +22,7 @@ function s.initial_effect(c)
 	e2:SetType(EFFECT_TYPE_IGNITION)
 	e2:SetRange(LOCATION_MZONE)
 	e2:SetCondition(s.spcon)
-	e2:SetCost(aux.CostWithReplace(aux.AND(aux.dxmcostgen(1,1,nil),s.spdiscost),CARD_CONSTELLARKNIGHT_TROIVERNUM))
+	e2:SetCost(aux.CostWithReplace(aux.AND(Cost.DetachFromSelf(1,1,nil),s.spdiscost),CARD_CONSTELLARKNIGHT_TROIVERNUM))
 	e2:SetTarget(s.sptg)
 	e2:SetOperation(s.spop)
 	c:RegisterEffect(e2,false,REGISTER_FLAG_DETACH_XMAT)
@@ -32,9 +32,9 @@ function s.initial_effect(c)
 	e3:SetCondition(aux.NOT(s.spcon))
 	c:RegisterEffect(e3)
 end
-s.listed_series={0x9c}
+s.listed_series={SET_TELLARKNIGHT}
 function s.cfilter(c)
-	return c:IsSetCard(0x9c) and c:IsMonster()
+	return c:IsSetCard(SET_TELLARKNIGHT) and c:IsMonster()
 end
 function s.spcon(e,tp,eg,ep,ev,re,r,rp)
 	local ct=Duel.GetMatchingGroup(s.cfilter,tp,LOCATION_GRAVE,0,nil)
