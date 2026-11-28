@@ -374,21 +374,42 @@ function Duel.HasToonWorld(tp)
 	return Duel.IsExistingMatchingCard(aux.FaceupFilter(Card.IsCode,CARD_TOON_WORLD),tp,LOCATION_ONFIELD,0,1,nil)
 end
 
+
 function Auxiliary.NaturiaWendiCheck(e,tp,eg,ep,ev,re,r,rp)
+	local tp=e:GetHandlerPlayer()
 	return Duel.IsPlayerAffectedByEffect(tp,CARD_NATURIA_WENDI)
 		and Duel.GetFlagEffect(tp,CARD_NATURIA_WENDI)==0
+		-- and e:GetHandler():IsLocation(LOCATION_HAND)
 end
+
+-- function aux.NaturiaWendiCost(cost)
+	-- return function(e,tp,eg,ep,ev,re,r,rp,chk)
+		-- if chk==0 then 
+			-- return e:GetHandler():IsReleasable() 
+				-- and e:GetHandler():IsLocation(LOCATION_HAND)
+				-- and aux.NaturiaWendiCheck(e,tp,eg,ep,ev,re,r,rp)
+				-- and cost(e,tp,eg,ep,ev,re,r,rp,0)
+		-- end
+		-- Duel.Hint(HINT_CARD,0,CARD_NATURIA_WENDI)
+		-- Duel.RegisterFlagEffect(tp,CARD_NATURIA_WENDI,RESET_PHASE+PHASE_END,0,1)
+		-- Duel.Release(e:GetHandler(),REASON_COST)
+		-- cost(e,tp,eg,ep,ev,re,r,rp,1)
+	-- end
+-- end
 function Auxiliary.NaturiaWendiCost(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then 
 		return e:GetHandler():IsReleasable() 
-		and Duel.GetFlagEffect(tp,CARD_NATURIA_WENDI)==0
+			and Duel.GetFlagEffect(tp,CARD_NATURIA_WENDI)==0
 	end
-	Duel.Release(e:GetHandler(),REASON_COST)
-	Auxiliary.NaturiaWendiOpe(e,tp,eg,ep,ev,re,r,rp)
-	return true
+	-- Duel.Release(e:GetHandler(),REASON_COST)
+	Duel.Hint(HINT_CARD,0,CARD_NATURIA_WENDI)
+	Duel.RegisterFlagEffect(tp,CARD_NATURIA_WENDI,RESET_PHASE+PHASE_END,0,1)
+	-- Auxiliary.NaturiaWendiOpe(e,tp,eg,ep,ev,re,r,rp)
+	-- return true
 end
 function Auxiliary.NaturiaWendiOpe(e,tp,eg,ep,ev,re,r,rp)
 	local tp=e:GetHandler():GetOwner()
+	-- Debug.Message(e:GetHandler():GetPreviousLocation())
 	Duel.Hint(HINT_CARD,0,CARD_NATURIA_WENDI)
 	Duel.RegisterFlagEffect(tp,CARD_NATURIA_WENDI,RESET_PHASE+PHASE_END,0,1)
 	return true

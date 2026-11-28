@@ -1,5 +1,4 @@
 --Naturia Tamer Wendi
-
 local s,id=GetID()
 function s.initial_effect(c)
 	--pendulum summon
@@ -10,7 +9,7 @@ function s.initial_effect(c)
 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
 	e1:SetCode(id)
 	e1:SetRange(LOCATION_PZONE)
-	e1:SetTargetRange(1,0)
+	e1:SetTargetRange(LOCATION_HAND,0)
 	c:RegisterEffect(e1)
 	--cannot be target for attacks
 	local e2=Effect.CreateEffect(c)
@@ -50,6 +49,18 @@ function s.initial_effect(c)
 	c:RegisterEffect(e6)
 end
 s.listed_series={SET_NATURIA}
+function s.repcon(e)
+	return e:GetHandler():IsReleasable()
+end
+function s.repval(base,extracon,e,tp,eg,ep,ev,re,r,rp,chk)
+	local c=e:GetHandler()
+	return c:IsMonster() and c:IsSetCard(SET_NATURIA) 
+		and extracon(base,e,tp,eg,ep,ev,re,r,rp)
+end
+function s.repop(base,extracon,e,tp)
+	Duel.Hint(HINT_CARD,0,id)
+	Duel.Release(e:GetHandler(),REASON_COST)
+end
 function s.atfilter(c,atk)
 	return c:IsFaceup() and c:IsSetCard(SET_NATURIA) and c:GetAttack()>atk
 end

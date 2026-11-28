@@ -2,10 +2,15 @@
 -- Naturia Camellia
 -- Scripted by Hatter
 --Modified for CrimsonAlpha
-
-
 local s,id=GetID()
 function s.initial_effect(c)
+	local e0=Effect.CreateEffect(c)
+	e0:SetType(EFFECT_TYPE_FIELD)
+	e0:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+	e0:SetCode(id)
+	e0:SetRange(LOCATION_MZONE)
+	e0:SetTargetRange(1,0)
+	c:RegisterEffect(e0)
 	-- Send 1 "Naturia" card to the GY
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))
@@ -22,21 +27,32 @@ function s.initial_effect(c)
 	c:RegisterEffect(e2)
 	-- "Naturia" tribute replacement
 	local e3=Effect.CreateEffect(c)
-	e3:SetDescription(aux.Stringid(id,1))
 	e3:SetType(EFFECT_TYPE_FIELD)
 	e3:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
-	e3:SetCode(CARD_NATURIA_CAMELLIA)
+	e3:SetCode(EFFECT_COST_REPLACE)
 	e3:SetRange(LOCATION_MZONE)
-	e3:SetTargetRange(1,0)
 	e3:SetCountLimit(1,{id,1})
-	e3:SetCondition(s.repcon)
 	e3:SetValue(s.repval)
+
+	e3:SetDescription(aux.Stringid(id,1))
+	e3:SetTargetRange(LOCATION_MZONE,0)
+	e3:SetCondition(s.repcon)
 	e3:SetOperation(s.repop)
+	
+	-- e3:SetDescription(aux.Stringid(CARD_NATURIA_WENDI,0))
+	-- e3:SetTargetRange(LOCATION_HAND,0)
+	-- e3:SetCondition(aux.AND(aux.NaturiaWendiCheck,s.repcon))
+	-- e3:SetOperation(aux.AND(aux.NaturiaWendiOpe,s.repop))
+		
 	c:RegisterEffect(e3)
-	local e6=e3:Clone()
-	e6:SetCode(EFFECT_CAMELLIA_WENDI)
-	e6:SetOperation(aux.AND(aux.NaturiaWendiOpe,s.repop))
-	c:RegisterEffect(e6)
+	-- local e6=e3:Clone()
+	-- e6:SetDescription(aux.Stringid(id,1))
+	-- e6:SetTargetRange(LOCATION_MZONE,0)
+	-- e6:SetCondition(s.repcon)
+	-- e6:SetOperation(s.repop)
+	
+
+	-- c:RegisterEffect(e6)
 	-- Special Summon 1 "Naturia" monster
 	local e4=Effect.CreateEffect(c)
 	e4:SetDescription(aux.Stringid(id,2))
@@ -72,12 +88,13 @@ end
 function s.repcon(e)
 	return Duel.IsPlayerCanDiscardDeckAsCost(e:GetHandlerPlayer(),2)
 end
-function s.repval(base,e,tp,eg,ep,ev,re,r,rp,chk,extracon)
+function s.repval(base,extracon,e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
-	return c:IsMonster() and c:IsSetCard(SET_NATURIA)
+	return c:IsMonster() and c:IsSetCard(SET_NATURIA) 
+		and extracon(base,e,tp,eg,ep,ev,re,r,rp)
 end
-function s.repop(base,e,tp,eg,ep,ev,re,r,rp)
-	Duel.Hint(HINT_CARD,0,id)
+function s.repop(base,extracon,e,tp)
+	-- Duel.Hint(HINT_CARD,0,id)
 	Duel.DiscardDeck(tp,2,REASON_COST)
 end
 function s.spcon(e,tp,eg,ep,ev,re,r,rp)
