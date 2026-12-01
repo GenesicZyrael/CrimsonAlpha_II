@@ -1,8 +1,6 @@
 --ナチュル・サンフラワー
 --Naturia Sunflower
 --Modified for CrimsonAlpha
-
-
 local s,id=GetID()
 function s.initial_effect(c)
 	--Negate effect activation
@@ -14,7 +12,7 @@ function s.initial_effect(c)
 	e1:SetCode(EVENT_CHAINING)
 	e1:SetRange(LOCATION_MZONE)
 	e1:SetCondition(s.discon)
-	e1:SetCost(aux.CostWithReplace(s.discost,CARD_NATURIA_CAMELLIA))
+	e1:SetCost(Cost.Replaceable(s.discost))
 	e1:SetTarget(s.distg)
 	e1:SetOperation(s.disop)
 	c:RegisterEffect(e1)
@@ -22,7 +20,7 @@ function s.initial_effect(c)
 	e2:SetDescription(aux.Stringid(CARD_NATURIA_WENDI,0))
 	e2:SetRange(LOCATION_HAND)
 	e2:SetCondition(aux.AND(s.discon,aux.NaturiaWendiCheck))
-	e2:SetCost(aux.CostWithReplace(aux.AND(aux.NaturiaWendiCost,s.discost),EFFECT_CAMELLIA_WENDI))
+	e2:SetCost(Cost.AND(aux.NaturiaWendiCost,Cost.Replaceable(s.discost)))
 	c:RegisterEffect(e2)
 end
 s.listed_series={SET_NATURIA}

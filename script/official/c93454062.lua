@@ -2,8 +2,6 @@
 -- Naturia Molcricket
 -- Scripted by Hatter
 --Modified for CrimsonAlpha
-
-
 local s,id=GetID()
 function s.initial_effect(c)
 	-- Special Summon 1 "Naturia" monster
@@ -16,7 +14,7 @@ function s.initial_effect(c)
 	e1:SetCountLimit(1,id)
 	e1:SetHintTiming(0,TIMINGS_CHECK_MONSTER+TIMING_MAIN_END)
 	e1:SetCondition(function() return Duel.IsMainPhase() end)
-	e1:SetCost(aux.CostWithReplace(s.spcost,CARD_NATURIA_CAMELLIA))
+	e1:SetCost(Cost.Replaceable(s.spcost))
 	e1:SetTarget(s.sptg)
 	e1:SetOperation(s.spop)
 	c:RegisterEffect(e1)
@@ -24,7 +22,7 @@ function s.initial_effect(c)
 	e3:SetDescription(aux.Stringid(CARD_NATURIA_WENDI,0))
 	e3:SetRange(LOCATION_HAND)
 	e3:SetCondition(aux.NaturiaWendiCheck)
-	e3:SetCost(aux.CostWithReplace(aux.NaturiaWendiCost,EFFECT_CAMELLIA_WENDI))
+	e3:SetCost(Cost.AND(aux.NaturiaWendiCost,Cost.Replaceable(s.spcost)))
 	c:RegisterEffect(e3)	
 	-- Special Summon this card
 	local e2=Effect.CreateEffect(c)

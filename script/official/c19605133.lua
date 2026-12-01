@@ -1,8 +1,6 @@
 --ナチュル・レディバグ
 --Naturia Ladybug
 --Modified for CrimsonAlpha
-
-
 local s,id=GetID()
 function s.initial_effect(c)
 	--Special Summon
@@ -23,7 +21,7 @@ function s.initial_effect(c)
 	e2:SetType(EFFECT_TYPE_IGNITION)
 	e2:SetProperty(EFFECT_FLAG_CARD_TARGET)
 	e2:SetRange(LOCATION_MZONE)
-	e2:SetCost(aux.CostWithReplace(s.atcost,CARD_NATURIA_CAMELLIA))
+	e2:SetCost(Cost.Replaceable(s.atcost))
 	e2:SetTarget(s.attg)
 	e2:SetOperation(s.atop)
 	c:RegisterEffect(e2)
@@ -31,7 +29,7 @@ function s.initial_effect(c)
 	e3:SetDescription(aux.Stringid(CARD_NATURIA_WENDI,0))
 	e3:SetRange(LOCATION_HAND)
 	e3:SetCondition(aux.NaturiaWendiCheck)
-	e3:SetCost(aux.CostWithReplace(aux.AND(aux.NaturiaWendiCost,s.atcost),EFFECT_CAMELLIA_WENDI))
+	e3:SetCost(Cost.AND(aux.NaturiaWendiCost,Cost.Replaceable(s.atcost)))
 	c:RegisterEffect(e3)
 end
 s.listed_series={SET_NATURIA}
